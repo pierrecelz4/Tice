@@ -12,7 +12,7 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/skip';
 import 'rxjs/add/operator/takeUntil';
 
-import { SearchService } from '../services';
+import { SearchService, AggregationService } from '../services';
 import * as apiAction from '../actions/api';
 import { Query, ReloactionAfterQuery } from '../models/query';
 
