@@ -1,7 +1,7 @@
 import { Action } from '@ngrx/store';
 import { ApiResponse } from '../models/api-response';
 import { Query } from '../models/query';
-import { actionTypeCheck } from '../shared/utils';
+import { actionTypeCheck } from '../utils';
 
 /**
  * For each action type in an action group, make a simple

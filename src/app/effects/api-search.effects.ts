@@ -12,7 +12,7 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/skip';
 import 'rxjs/add/operator/takeUntil';
 
-import { SearchService } from '../shared/services/search/search.service';
+import { SearchService } from '../services';
 import * as apiAction from '../actions/api';
 import { Query, ReloactionAfterQuery } from '../models/query';
 
@@ -58,6 +58,6 @@ export class ApiSearchEffects {
 		private actions$: Actions,
 		private apiSearchService: SearchService,
 		private location: Location
-	) {}
+	) { }
 
 }
