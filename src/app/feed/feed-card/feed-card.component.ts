@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
 import { ApiResponseResult } from '../../models/api-response';
 import { Observable } from 'rxjs/Rx';
 
@@ -13,8 +13,9 @@ import { AutolinkerConfig, ConfigLinkType } from '../../shared/configrations';
 export class FeedCardComponent implements OnInit {
 	private readonly cardAutolinkerConfig: AutolinkerConfig = new AutolinkerConfig();
 	private datetime: string = null;
-	showStyle: boolean = null;
 	@Input() private feedItem: ApiResponseResult;
+	@Input() private feedIndex: number;
+	@Output() private showLightBox: EventEmitter<any> = new EventEmitter();
 
 	constructor(private ref: ChangeDetectorRef) { }
 
@@ -26,7 +27,7 @@ export class FeedCardComponent implements OnInit {
 
 	onShowed(show: boolean) {
 		if (show) {
-			this.showStyle = !this.showStyle;
+			this.showLightBox.emit({show : 'hide'});
 		}
 	}
 	showHideLightbox(link: string) {
@@ -45,13 +46,6 @@ export class FeedCardComponent implements OnInit {
 		return `https://twitter.com/${this.feedItem.screen_name}/`;
 	}
 
-	showTweet() {
-		if (this.showStyle) {
-			return 'visible';
-		} else {
-			return '';
-		}
-	}
 
 	private get profileName(): string {
 		// The api's response.user.name has some errors for verified accounts and profile names with emojis.
