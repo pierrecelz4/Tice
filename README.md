@@ -1,4 +1,4 @@
-# GADataScience
+# Graphe
 
 [![Join the chat at https://gitter.im/loklak/loklak](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/loklak/loklak)
 [![Code Climate](https://codeclimate.com/github/fossasia/kotonosa/badges/gpa.svg)](https://codeclimate.com/github/fossasia/kotonosa)
